@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة الفحوصات الطبية - مجمع نبض الياسمين الطبي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <div class="lang-switch-bar">
+        <button type="button" id="langToggleBtn" class="btn-lang" data-i18n="langBtn">🌐 English</button>
+    </div>
+    <div class="brand-header-flex">
+        <div class="brand-badge">
+            <img src="logo.png" alt="شعار مجمع نبض الياسمين الطبي" style="width: 46px; height: 46px; object-fit: contain;">
+        </div>
+        <div>
+            <h1 data-i18n="clinicName">مجمع نبض الياسمين الطبي</h1>
+            <p data-i18n="clinicSub">NABD ALYASMIN POLYCLINIC • حياة تنبض بالصحة والجمال</p>
+        </div>
+    </div>
+    <nav class="nav-bar">
+        <a href="index.html" class="active" data-i18n="navHome">الرئيسية</a>
+        <a href="driving-license.html" class="" data-i18n="navDL">1. فحص رخصة القيادة</a>
+        <a href="health-certificate.html" class="" data-i18n="navHC">2. فحص الشهادة الصحية</a>
+        <a href="residency.html" class="" data-i18n="navRes">3. فحص الإقامة</a>
+    </nav>
+</header>
+
+<div class="home-container">
+    <div class="home-intro">
+        <h2 data-i18n="homeTitle">اختر نوع الفحص الطبي المطلوب</h2>
+        <p data-i18n="homeSub">قم بتعبئة بياناتك في النموذج المطلوب وسيتم تجهيز التقرير الرسمي بصيغة PDF لإرساله مباشرة عبر الواتساب</p>
+    </div>
+
+    <div class="cards-grid">
+        <div class="service-card">
+            <div>
+                <div class="service-icon">🚗</div>
+                <h3 data-i18n="cardDLTitle">فحص رخصة القيادة</h3>
+                <p data-i18n="cardDLDesc">إصدار جديد • تجديد • استبدال رخصة القيادة (نموذج المرور 1640)</p>
+            </div>
+            <a href="driving-license.html" class="btn-card" data-i18n="cardBtn">الدخول للنموذج</a>
+        </div>
+
+        <div class="service-card">
+            <div>
+                <div class="service-icon">🩺</div>
+                <h3 data-i18n="cardHCTitle">فحص الشهادة الصحية</h3>
+                <p data-i18n="cardHCDesc">إصدار أو تجديد الشهادة الصحية للعاملين (تقرير طبي للشهادة الصحية 0023)</p>
+            </div>
+            <a href="health-certificate.html" class="btn-card" data-i18n="cardBtn">الدخول للنموذج</a>
+        </div>
+
+        <div class="service-card">
+            <div>
+                <div class="service-icon">📇</div>
+                <h3 data-i18n="cardResTitle">فحص الإقامة</h3>
+                <p data-i18n="cardResDesc">فحص إصدار وتجديد الإقامة للعمالة الوافدة للمملكة (تقرير طبي 1580)</p>
+            </div>
+            <a href="residency.html" class="btn-card" data-i18n="cardBtn">الدخول للنموذج</a>
+        </div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

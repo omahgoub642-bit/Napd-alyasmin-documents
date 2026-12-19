@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فحص رخصة القيادة - مجمع نبض الياسمين الطبي</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<header>
+    <div class="lang-switch-bar">
+        <button type="button" id="langToggleBtn" class="btn-lang" data-i18n="langBtn">🌐 English</button>
+    </div>
+    <div class="brand-header-flex">
+        <div class="brand-badge"><img src="logo.png" alt="شعار مجمع نبض الياسمين الطبي" style="width: 46px; height: 46px; object-fit: contain;"></div>
+        <div>
+            <h1 data-i18n="clinicName">مجمع نبض الياسمين الطبي</h1>
+            <p data-i18n="clinicSub">NABD ALYASMIN POLYCLINIC • حياة تنبض بالصحة والجمال</p>
+        </div>
+    </div>
+    <nav class="nav-bar">
+        <a href="index.html" class="" data-i18n="navHome">الرئيسية</a>
+        <a href="driving-license.html" class="active" data-i18n="navDL">1. فحص رخصة القيادة</a>
+        <a href="health-certificate.html" class="" data-i18n="navHC">2. فحص الشهادة الصحية</a>
+        <a href="residency.html" class="" data-i18n="navRes">3. فحص الإقامة</a>
+    </nav>
+</header>
+
+<div class="container">
+    <div class="form-title" data-i18n="dlFormTitle">نموذج فحص رخصة القيادة (إصدار / تجديد / استبدال)</div>
+
+    <form id="dlForm">
+        <div class="section-label" data-i18n="secPhoto">1. الصورة الشخصية</div>
+        <div class="form-group full">
+            <div class="photo-upload-box">
+                <input type="file" id="photoInput" accept="image/*" required>
+                <div data-i18n="photoUploadMain">اضغط هنا لرفع صورة شخصية أو التقاطها بالكاميرا</div>
+                <small style="color:#64748b;" data-i18n="photoUploadSub">ستوضع مباشرة في خانة الصورة الشخصية أعلى النموذج</small>
+                <img id="photoPreview" alt="معاينة الصورة">
+            </div>
+        </div>
+
+        <div class="section-label" data-i18n="dlSec2">2. نوع الإجراء والرخصة</div>
+        <div class="grid">
+            <div class="form-group">
+                <label data-i18n="dlActionLbl">نوع الإجراء</label>
+                <select id="actionType" required>
+                    <option value="" data-i18n="dlActionOpt0">اختر نوع الإجراء...</option>
+                    <option value="إصدار" data-i18n="dlActionOpt1">إصدار</option>
+                    <option value="تجديد" data-i18n="dlActionOpt2">تجديد</option>
+                    <option value="استبدال" data-i18n="dlActionOpt3">استبدال</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label data-i18n="dlTypeLbl">نوع الرخصة</label>
+                <select id="licenseType" required>
+                    <option value="" data-i18n="dlTypeOpt0">اختر نوع الرخصة...</option>
+                    <option value="خاصة" data-i18n="dlTypeOpt1">خاصة</option>
+                    <option value="عمومي" data-i18n="dlTypeOpt2">عمومي</option>
+                    <option value="نقل خفيف" data-i18n="dlTypeOpt3">نقل خفيف</option>
+                    <option value="نقل ثقيل" data-i18n="dlTypeOpt4">نقل ثقيل</option>
+                    <option value="دراجة آلية" data-i18n="dlTypeOpt5">دراجة آلية</option>
+                    <option value="معدات ثقيلة" data-i18n="dlTypeOpt6">معدات ثقيلة</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="section-label" data-i18n="dlSec3">3. البيانات الشخصية لمقدم الطلب</div>
+        <div class="grid">
+            <div class="form-group full">
+                <label data-i18n="dlFullNameLbl">الاسم الرباعي</label>
+                <input type="text" id="fullName" placeholder="الاسم الرباعي كاملاً" data-i18n-ph="dlFullNamePh" required>
+            </div>
+
+            <div class="form-group">
+                <label data-i18n="dlIdLbl">رقم الحاسب (الهوية / الإقامة - 10 أرقام)</label>
+                <input type="text" id="idNumber" maxlength="10" pattern="[0-9]{10}" placeholder="10xxxxxxxx / 2xxxxxxxxx" required>
+            </div>
+
+            <div class="form-group">
+                <label data-i18n="dlNatLbl">الجنسية</label>
+                <input type="text" id="nationality" placeholder="مثال: سعودي / مصري" data-i18n-ph="dlNatPh" required>
+            </div>
+
+            <div class="form-group">
+                <label data-i18n="dlDobLbl">تاريخ الميلاد</label>
+                <input type="date" id="birthDate" required>
+            </div>
+
+            <div class="form-group">
+                <label data-i18n="dlHomePhoneLbl">هاتف المنزل / الجوال</label>
+                <input type="tel" id="homePhone" placeholder="05xxxxxxxx" required>
+            </div>
+
+            <div class="form-group">
+                <label data-i18n="dlProfLbl">المهنة</label>
+                <input type="text" id="profession" placeholder="المهنة" data-i18n-ph="dlProfPh" required>
+            </div>
+
+            <div class="form-group">
+                <label data-i18n="dlWorkPhoneLbl">هاتف العمل</label>
+                <input type="tel" id="workPhone" placeholder="هاتف العمل (اختياري)" data-i18n-ph="dlWorkPhonePh">
+            </div>
+
+            <div class="form-group full">
+                <label data-i18n="dlAddrLbl">العنوان</label>
+                <input type="text" id="address" placeholder="المدينة - الحي - الشارع" data-i18n-ph="dlAddrPh" required>
+            </div>
+
+            <div class="form-group">
+                <label data-i18n="dlPoBoxLbl">ص.ب</label>
+                <input type="text" id="poBox" placeholder="صندوق البريد" data-i18n-ph="dlPoBoxPh">
+            </div>
+
+            <div class="form-group">
+                <label data-i18n="dlPostalLbl">الرمز البريدي</label>
+                <input type="text" id="postalCode" placeholder="الرمز البريدي" data-i18n-ph="dlPostalPh">
+            </div>
+        </div>
+
+        <div class="section-label" data-i18n="dlSec4">4. بيانات الكفيل ومؤهل القيادة السابق (إن وجد)</div>
+        <div class="grid">
+            <div class="form-group full">
+                <label data-i18n="dlSponsorNameLbl">اسم الكفيل</label>
+                <input type="text" id="sponsorName" placeholder="اسم الكفيل أو جهة العمل" data-i18n-ph="dlSponsorNamePh">
+            </div>
+
+            <div class="form-group full">
+                <label data-i18n="dlSponsorAddrLbl">عنوان الكفيل</label>
+                <input type="text" id="sponsorAddress" placeholder="عنوان الكفيل" data-i18n-ph="dlSponsorAddrPh">
+            </div>
+
+            <div class="form-group">
+                <label data-i18n="dlSponsorHomeLbl">هاتف المنزل (الكفيل)</label>
+                <input type="tel" id="sponsorHomePhone" placeholder="هاتف الكفيل" data-i18n-ph="dlSponsorHomePh">
+            </div>
+
+            <div class="form-group">
+                <label data-i18n="dlSponsorWorkLbl">هاتف العمل (الكفيل)</label>
+                <input type="tel" id="sponsorWorkPhone" placeholder="هاتف عمل الكفيل" data-i18n-ph="dlSponsorWorkPh">
+            </div>
+
+            <div class="form-group">
+                <label data-i18n="dlPrevLicLbl">مؤهل القيادة السابق إن وجد</label>
+                <input type="text" id="prevLicense" placeholder="نوع/رقم الرخصة السابقة" data-i18n-ph="dlPrevLicPh">
+            </div>
+
+            <div class="form-group">
+                <label data-i18n="dlPrevDateLbl">تاريخ الإصدار</label>
+                <input type="date" id="prevIssueDate">
+            </div>
+
+            <div class="form-group full">
+                <label data-i18n="dlPrevPlaceLbl">مكان الإصدار</label>
+                <input type="text" id="prevIssuePlace" placeholder="مكان إصدار الرخصة السابقة" data-i18n-ph="dlPrevPlacePh">
+            </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn" data-i18n="dlSubmitBtn">تعبئة نموذج رخصة القيادة (PDF) والإرسال للواتساب</button>
+    </form>
+</div>
+
+<div id="successModal">
+    <div class="modal-content">
+        <h3 data-i18n="modalTitle">✅ تم تجهيز التقرير بنجاح!</h3>
+        <p data-i18n="modalDesc">تم تحميل ملف الـ PDF بالنموذج المعبأ على جهازك. اضغط الزر بالأسفل لفتح الواتساب وإرسال الملف.</p>
+        <a id="whatsappLink" href="#" target="_blank" class="btn-whatsapp" data-i18n="modalWaBtn">📲 إرسال التقرير عبر الواتساب الآن</a>
+        <button type="button" class="btn-reprint" onclick="document.getElementById('successModal').style.display='none'" data-i18n="modalEditBtn">تعديل البيانات</button>
+    </div>
+</div>
+
+<div id="pdf-wrapper">
+    <div id="pdf-template">
+        <div class="dl-header">
+            <div class="dl-photo-box" id="pdfPhoto">صورة<br>شخصية</div>
+
+            <div class="dl-emblem">
+                <div class="dl-emblem-circle">
+                    <span>الأمن العام</span>
+                    <span>⚔️🌴</span>
+                    <span>المرور</span>
+                </div>
+                <div class="dl-title-area">
+                    <h2>نموذج رخص قيادة</h2>
+                    <div class="dl-serial">1640</div>
+                </div>
+            </div>
+
+            <div class="dl-clinic-brand">
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <img src="logo.png" alt="شعار مجمع نبض الياسمين الطبي" style="width: 46px; height: 46px; object-fit: contain;">
+                    <div>
+                        <h3>مجمع نبض الياسمين الطبي</h3>
+                        <div class="en">NABD ALYASMIN POLYCLINIC</div>
+                        <div class="slg">حياة تنبض بالصحة والجمال</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <table class="dl-table">
+            <tr>
+                <td class="dl-lbl" style="width:16%;">نوع الإجراء</td>
+                <td style="text-align:center;">إصدار <span class="dl-chk-box" id="chkIssuance"></span></td>
+                <td style="text-align:center;">تجديد <span class="dl-chk-box" id="chkRenewal"></span></td>
+                <td style="text-align:center;">استبدال <span class="dl-chk-box" id="chkReplacement"></span></td>
+                <td class="dl-lbl" style="width:32%;">نوع الرخصة: <span class="filled-val" id="pdfLicenseType"></span></td>
+            </tr>
+        </table>
+
+        <table class="dl-table">
+            <tr>
+                <td class="dl-lbl" style="width:16%;">الاسم الرباعي:</td>
+                <td class="filled-val" style="width:34%;" id="pdfFullName"></td>
+                <td class="dl-lbl" style="width:24%;">الجنسية: <span class="filled-val" id="pdfNationality"></span></td>
+                <td class="dl-lbl" style="width:26%;">تاريخ الميلاد: <span class="filled-val" id="pdfBirthDate"></span></td>
+            </tr>
+            <tr>
+                <td class="dl-lbl">رقم الحاسب:</td>
+                <td style="padding:0;">
+                    <div class="dl-id-digits" id="pdfIdDigits">
+                        <span></span><span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                </td>
+                <td class="dl-lbl" colspan="2">هاتف المنزل: <span class="filled-val" id="pdfHomePhone"></span></td>
+            </tr>
+            <tr>
+                <td class="dl-lbl">المهنة:</td>
+                <td class="filled-val" id="pdfProfession"></td>
+                <td class="dl-lbl" colspan="2">هاتف العمل: <span class="filled-val" id="pdfWorkPhone"></span></td>
+            </tr>
+            <tr>
+                <td class="dl-lbl">العنوان:</td>
+                <td class="filled-val" id="pdfAddress"></td>
+                <td class="dl-lbl">ص.ب: <span class="filled-val" id="pdfPoBox"></span></td>
+                <td class="dl-lbl">الرمز البريدي: <span class="filled-val" id="pdfPostalCode"></span></td>
+            </tr>
+        </table>
+
+        <table class="dl-table">
+            <tr>
+                <td class="dl-lbl" style="width:16%;">اسم الكفيل:</td>
+                <td class="filled-val" style="width:34%;" id="pdfSponsorName"></td>
+                <td class="dl-lbl" style="width:50%;">هاتف المنزل: <span class="filled-val" id="pdfSponsorHomePhone"></span></td>
+            </tr>
+            <tr>
+                <td class="dl-lbl">العنوان:</td>
+                <td class="filled-val" id="pdfSponsorAddress"></td>
+                <td class="dl-lbl">هاتف العمل: <span class="filled-val" id="pdfSponsorWorkPhone"></span></td>
+            </tr>
+        </table>
+
+        <table class="dl-table">
+            <tr>
+                <td class="dl-lbl" style="width:34%;">مؤهل القيادة السابق إن وجد: <span class="filled-val" id="pdfPrevLicense"></span></td>
+                <td class="dl-lbl" style="width:33%;">تاريخ الإصدار: <span class="filled-val" id="pdfPrevIssueDate"></span></td>
+                <td class="dl-lbl" style="width:33%;">مكان الإصدار: <span class="filled-val" id="pdfPrevIssuePlace"></span></td>
+            </tr>
+        </table>
+
+        <table class="dl-table">
+            <tr>
+                <td class="dl-lbl" style="width:20%;">نتيجة فحص الإبصار</td>
+                <td>ناجح بدون قيود <span class="dl-chk-box"></span></td>
+                <td>غير مؤهل <span class="dl-chk-box"></span></td>
+                <td>لساعات النهار فقط <span class="dl-chk-box"></span></td>
+                <td>بالنظارة <span class="dl-chk-box"></span></td>
+            </tr>
+            <tr>
+                <td class="dl-lbl" style="width:20%;">فصيلة الدم </td>
+                      <td colspan="4"></td>
+
+
+               
+            </tr>
+            <tr>
+                <td class="dl-lbl">اسم الفاحص</td>
+                <td colspan="2"></td>
+                <td class="dl-lbl" colspan="2" style="text-align:center;">التوقيع والتاريخ</td>
+            </tr>
+        </table>
+
+        <table class="dl-table">
+            <tr>
+                <td class="dl-lbl" rowspan="2" style="width:20%;">نتيجة الكشف الطبي</td>
+                <td>ناجح بدون قيود <span class="dl-chk-box"></span></td>
+                <td>غير مؤهل <span class="dl-chk-box"></span></td>
+                <td>سيارة أوتوماتيك <span class="dl-chk-box"></span></td>
+                <td>طرف اصطناعي <span class="dl-chk-box"></span></td>
+            </tr>
+            <tr>
+                <td>سماعة أذن <span class="dl-chk-box"></span></td>
+                <td colspan="2">سيارة خاصة بالمعوقين <span class="dl-chk-box"></span></td>
+                <td>فصيلة الدم <span class="dl-chk-box"></span></td>
+            </tr>
+            <tr>
+                <td class="dl-lbl">رقم الكشف الطبي</td>
+                <td></td>
+                <td class="dl-lbl" colspan="2" style="text-align:center;">الجهة الفاحصة: مجمع نبض الياسمين الطبي</td>
+                <td rowspan="2" style="text-align:center; font-weight:800; vertical-align:top;">الختم</td>
+            </tr>
+            <tr>
+                <td class="dl-lbl">اسم الطبيب</td>
+                <td></td>
+                <td class="dl-lbl" colspan="2" style="text-align:center;">التوقيع والتاريخ</td>
+            </tr>
+        </table>
+
+        <table class="dl-table">
+            <tr>
+                <td class="dl-lbl" style="width:20%;">نتيجة اختبار القيادة</td>
+                <td colspan="2" style="text-align:center;">ناجح <span class="dl-chk-box"></span></td>
+                <td colspan="2" style="text-align:center;">إعادة اختبار <span class="dl-chk-box"></span></td>
+            </tr>
+            <tr>
+                <td class="dl-lbl">مدير لجنة الاختبار</td>
+                <td class="dl-lbl" style="width:10%;">الاسم</td>
+                <td style="width:25%;"></td>
+                <td class="dl-lbl" colspan="2" style="text-align:center;">التوقيع والتاريخ</td>
+            </tr>
+            <tr>
+                <td class="dl-lbl">رسوم الرخصة</td>
+                <td class="dl-lbl">القيمة</td>
+                <td></td>
+                <td class="dl-lbl" colspan="2" style="text-align:center;">رقم الإيصال</td>
+            </tr>
+            <tr>
+                <td class="dl-lbl">مدخل المعلومات</td>
+                <td class="dl-lbl">الاسم</td>
+                <td></td>
+                <td class="dl-lbl" colspan="2" style="text-align:center;">التوقيع والتاريخ</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+document.getElementById("dlForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const actionType = document.getElementById("actionType").value;
+    const licenseType = document.getElementById("licenseType").value;
+    const fullName = document.getElementById("fullName").value;
+    const idNumber = document.getElementById("idNumber").value.trim();
+    const nationality = document.getElementById("nationality").value;
+    const birthDate = document.getElementById("birthDate").value;
+    const homePhone = document.getElementById("homePhone").value;
+    const profession = document.getElementById("profession").value;
+    const workPhone = document.getElementById("workPhone").value;
+    const address = document.getElementById("address").value;
+    const poBox = document.getElementById("poBox").value;
+    const postalCode = document.getElementById("postalCode").value;
+    const sponsorName = document.getElementById("sponsorName").value;
+    const sponsorAddress = document.getElementById("sponsorAddress").value;
+    const sponsorHomePhone = document.getElementById("sponsorHomePhone").value;
+    const sponsorWorkPhone = document.getElementById("sponsorWorkPhone").value;
+    const prevLicense = document.getElementById("prevLicense").value;
+    const prevIssueDate = document.getElementById("prevIssueDate").value;
+    const prevIssuePlace = document.getElementById("prevIssuePlace").value;
+
+    document.getElementById("chkIssuance").innerText = actionType === "إصدار" ? "✓" : "";
+    document.getElementById("chkRenewal").innerText = actionType === "تجديد" ? "✓" : "";
+    document.getElementById("chkReplacement").innerText = actionType === "استبدال" ? "✓" : "";
+
+    document.getElementById("pdfLicenseType").innerText = licenseType;
+    document.getElementById("pdfFullName").innerText = fullName;
+    document.getElementById("pdfNationality").innerText = nationality;
+    document.getElementById("pdfBirthDate").innerText = birthDate;
+    document.getElementById("pdfHomePhone").innerText = homePhone;
+    document.getElementById("pdfProfession").innerText = profession;
+    document.getElementById("pdfWorkPhone").innerText = workPhone;
+    document.getElementById("pdfAddress").innerText = address;
+    document.getElementById("pdfPoBox").innerText = poBox;
+    document.getElementById("pdfPostalCode").innerText = postalCode;
+    document.getElementById("pdfSponsorName").innerText = sponsorName;
+    document.getElementById("pdfSponsorAddress").innerText = sponsorAddress;
+    document.getElementById("pdfSponsorHomePhone").innerText = sponsorHomePhone;
+    document.getElementById("pdfSponsorWorkPhone").innerText = sponsorWorkPhone;
+    document.getElementById("pdfPrevLicense").innerText = prevLicense;
+    document.getElementById("pdfPrevIssueDate").innerText = prevIssueDate;
+    document.getElementById("pdfPrevIssuePlace").innerText = prevIssuePlace;
+
+    const digitSpans = document.querySelectorAll("#pdfIdDigits span");
+    digitSpans.forEach((sp, idx) => {
+        sp.innerText = idNumber[idx] || "";
+    });
+
+    if (uploadedPhotoBase64) {
+        document.getElementById("pdfPhoto").innerHTML = `<img src="${uploadedPhotoBase64}" alt="صورة">`;
+    }
+
+    await generateAndSendPDF({
+        clientName: fullName,
+        reportTitle: `نموذج فحص رخصة القيادة (${actionType} - ${licenseType})`,
+        filePrefix: "فحص_رخصة_قيادة",
+        whatsappSummaryLines: [
+            `- الاسم: ${fullName}`,
+            `- الإجراء: ${actionType} (${licenseType})`,
+            `- رقم الهوية/الإقامة: ${idNumber}`,
+            `- رقم الجوال: ${homePhone}`
+        ]
+    });
+});
+</script>
+</body>
+</html>

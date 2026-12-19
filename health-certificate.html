@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فحص الشهادة الصحية - مجمع نبض الياسمين الطبي</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<header>
+    <div class="lang-switch-bar">
+        <button type="button" id="langToggleBtn" class="btn-lang" data-i18n="langBtn">🌐 English</button>
+    </div>
+    <div class="brand-header-flex">
+        <div class="brand-badge"><img src="logo.png" alt="شعار مجمع نبض الياسمين الطبي" style="width: 46px; height: 46px; object-fit: contain;"></div>
+        <div>
+            <h1 data-i18n="clinicName">مجمع نبض الياسمين الطبي</h1>
+            <p data-i18n="clinicSub">NABD ALYASMIN POLYCLINIC • حياة تنبض بالصحة والجمال</p>
+        </div>
+    </div>
+    <nav class="nav-bar">
+        <a href="index.html" class="" data-i18n="navHome">الرئيسية</a>
+        <a href="driving-license.html" class="" data-i18n="navDL">1. فحص رخصة القيادة</a>
+        <a href="health-certificate.html" class="active" data-i18n="navHC">2. فحص الشهادة الصحية</a>
+        <a href="residency.html" class="" data-i18n="navRes">3. فحص الإقامة</a>
+    </nav>
+</header>
+
+<div class="container">
+    <div class="form-title" data-i18n="hcFormTitle">نموذج فحص الشهادة الصحية (إصدار أو تجديد)</div>
+
+    <form id="medReportForm">
+        <div class="section-label" data-i18n="secPhoto">1. الصورة الشخصية</div>
+        <div class="form-group full">
+            <div class="photo-upload-box">
+                <input type="file" id="photoInput" accept="image/*" required>
+                <div data-i18n="photoUploadMain">اضغط هنا لرفع صورة شخصية أو التقاطها بالكاميرا</div>
+                <small style="color:#64748b;" data-i18n="photoUploadSub">ستوضع مباشرة في خانة الصورة الشخصية أعلى النموذج</small>
+                <img id="photoPreview" alt="معاينة الصورة">
+            </div>
+        </div>
+
+        <div class="section-label" data-i18n="medSec2">2. البيانات الشخصية</div>
+        <div class="grid">
+            <div class="form-group">
+                <label><span data-i18n="medReqTypeLbl">نوع الطلب</span> <span class="en">Request Type</span></label>
+                <select id="requestType" required>
+                    <option value="إصدار جديد" data-i18n="medReqOpt1">إصدار جديد</option>
+                    <option value="تجديد" data-i18n="medReqOpt2">تجديد</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label><span data-i18n="medGenderLbl">الجنس</span> <span class="en">Gender</span></label>
+                <select id="gender" required>
+                    <option value="" data-i18n="medGenderOpt0">اختر الجنس...</option>
+                    <option value="ذكر / Male" data-i18n="medGenderOpt1">ذكر / Male</option>
+                    <option value="أنثى / Female" data-i18n="medGenderOpt2">أنثى / Female</option>
+                </select>
+            </div>
+
+            <div class="form-group full">
+                <label><span data-i18n="medNameLbl">الاسم</span> <span class="en">Name</span></label>
+                <input type="text" id="fullName" placeholder="الاسم الكامل كما في الجواز" data-i18n-ph="medNamePh" required>
+            </div>
+
+            <div class="form-group">
+                <label><span data-i18n="medNatLbl">الجنسية</span> <span class="en">Nationality</span></label>
+                <input type="text" id="nationality" placeholder="مثال: مصري / هندي / فلبيني" data-i18n-ph="medNatPh" required>
+            </div>
+
+            <div class="form-group">
+                <label><span data-i18n="medAgeLbl">العمر</span> <span class="en">Age</span></label>
+                <input type="number" id="age" min="18" max="75" placeholder="مثال: 28" data-i18n-ph="medAgePh" required>
+            </div>
+
+            <div class="form-group full">
+                <label><span data-i18n="medPhoneLbl">رقم الهاتف</span> <span class="en">Tel. No.</span></label>
+                <input type="tel" id="phone" placeholder="05xxxxxxxx" required>
+            </div>
+        </div>
+
+        <div class="section-label" data-i18n="medSec3">3. بيانات الجواز والتأشيرة</div>
+        <div class="grid">
+            <div class="form-group">
+                <label><span data-i18n="medPassNoLbl">رقم الجواز</span> <span class="en">Passport No.</span></label>
+                <input type="text" id="passportNo" placeholder="رقم الجواز" data-i18n-ph="medPassNoPh" required>
+            </div>
+
+            <div class="form-group">
+                <label><span data-i18n="medPassDateLbl">تاريخ الإصدار (الجواز)</span> <span class="en">Issue Date</span></label>
+                <input type="date" id="passportDate" required>
+            </div>
+
+            <div class="form-group full">
+                <label><span data-i18n="medPassFromLbl">مصدره (الجواز)</span> <span class="en">From</span></label>
+                <input type="text" id="passportFrom" placeholder="جهة إصدار الجواز" data-i18n-ph="medPassFromPh" required>
+            </div>
+
+            <div class="form-group">
+                <label><span data-i18n="medVisaNoLbl">رقم التأشيرة</span> <span class="en">Visa No.</span></label>
+                <input type="text" id="visaNo" placeholder="رقم التأشيرة أو الحدود" data-i18n-ph="medVisaNoPh" required>
+            </div>
+
+            <div class="form-group">
+                <label><span data-i18n="medVisaDateLbl">تاريخ الإصدار (التأشيرة)</span> <span class="en">Issue Date</span></label>
+                <input type="date" id="visaDate" required>
+            </div>
+
+            <div class="form-group full">
+                <label><span data-i18n="medVisaFromLbl">مصدره (التأشيرة)</span> <span class="en">From</span></label>
+                <input type="text" id="visaFrom" placeholder="جهة إصدار التأشيرة" data-i18n-ph="medVisaFromPh" required>
+            </div>
+
+        </div>
+
+        <div class="section-label" data-i18n="medSec4">4. بيانات العمل والكفيل</div>
+        <div class="grid">
+            <div class="form-group">
+                <label><span data-i18n="medWorkTypeLbl">نوع العمل</span> <span class="en">Work Type</span></label>
+                <input type="text" id="workType" placeholder="نوع العمل / المهنة" data-i18n-ph="medWorkTypePh" required>
+            </div>
+
+            <div class="form-group">
+                <label><span data-i18n="medPlaceWorkLbl">مكان العمل</span> <span class="en">Place Of Work</span></label>
+                <input type="text" id="placeOfWork" placeholder="مكان العمل" data-i18n-ph="medPlaceWorkPh" required>
+            </div>
+
+            <div class="form-group">
+                <label><span data-i18n="medEmployerLbl">اسم الكفيل</span> <span class="en">Employer</span></label>
+                <input type="text" id="employer" placeholder="اسم الكفيل أو المؤسسة" data-i18n-ph="medEmployerPh" required>
+            </div>
+
+            <div class="form-group">
+                <label><span data-i18n="medIdNoLbl">رقم بطاقة الأحوال / الإقامة</span> <span class="en">ID No.</span></label>
+                <input type="text" id="idNo" placeholder="10xxxxxxxx / 2xxxxxxxxx" required>
+            </div>
+
+            <div class="form-group">
+                <label><span data-i18n="medAddressLbl">عنوان الكفيل</span> <span class="en">Address</span></label>
+                <input type="text" id="address" placeholder="المدينة - الحي" data-i18n-ph="medAddressPh" required>
+            </div>
+
+            <div class="form-group">
+                <label><span data-i18n="medSponsorIdLbl">رقم الكفيل</span> <span class="en">Sponsor ID</span></label>
+                <input type="text" id="sponsorId" placeholder="رقم الكفيل / رقم المنشأة" data-i18n-ph="medSponsorIdPh" required>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn" data-i18n="medSubmitBtn">تعبئة النموذج (PDF) والإرسال للواتساب</button>
+    </form>
+</div>
+
+<div id="successModal">
+    <div class="modal-content">
+        <h3 data-i18n="modalTitle">✅ تم تجهيز التقرير بنجاح!</h3>
+        <p data-i18n="modalDesc">تم تحميل ملف الـ PDF بالنموذج المعبأ على جهازك. اضغط الزر بالأسفل لفتح الواتساب وإرسال الملف.</p>
+        <a id="whatsappLink" href="#" target="_blank" class="btn-whatsapp" data-i18n="modalWaBtn">📲 إرسال التقرير عبر الواتساب الآن</a>
+        <button type="button" class="btn-reprint" onclick="document.getElementById('successModal').style.display='none'" data-i18n="modalEditBtn">تعديل البيانات</button>
+    </div>
+</div>
+
+<div id="pdf-wrapper">
+    <div id="pdf-template">
+        <div class="med-header">
+            <div class="med-photo-box" id="pdfPhoto">صورة<br>شخصية</div>
+
+            <div class="med-center">
+                <div class="med-brand-row">
+                    <img src="logo.png" alt="شعار مجمع نبض الياسمين الطبي" style="width: 46px; height: 46px; object-fit: contain;">
+</svg>
+                    <div>
+                        <h2>مجمع نبض الياسمين الطبي</h2>
+                        <div class="en-sub">NABD ALYASMIN POLYCLINIC</div>
+                        <div class="slogan">حياة تنبض بالصحة والجمال</div>
+                    </div>
+                </div>
+                <div class="med-serial">0023</div>
+                <div class="med-doc-title">تقرير طبي للشهادة الصحية</div>
+            </div>
+
+            <div class="med-reg-box">
+                <div class="med-reg-row">
+                    <span>رقم السجل</span>
+                    <span class="filled-val">............</span>
+                </div>
+                <div class="med-reg-row">
+                    <span>تاريخ الفحص</span>
+                    <span class="filled-val" id="pdfExamDate"></span>
+                </div>
+            </div>
+        </div>
+
+        <table class="med-info-table">
+            <tr>
+                <td class="k">الاسم :</td>
+                <td class="v" colspan="3" id="pdfName"></td>
+                <td class="k" style="direction:ltr; text-align:left;">Name</td>
+            </tr>
+            <tr>
+                <td class="k">الجنسية :</td>
+                <td class="v" id="pdfNationality"></td>
+                <td class="k">العمر : <span class="filled-val" id="pdfAge"></span></td>
+                <td class="k">الجنس : <span class="filled-val" id="pdfGender"></span></td>
+                <td class="k" style="direction:ltr; text-align:left;">Nationality / Age / Gender</td>
+            </tr>
+            <tr>
+                <td class="k">رقم الجواز :</td>
+                <td class="v" id="pdfPassportNo"></td>
+                <td class="k">تاريخ الاصدار : <span class="filled-val" id="pdfPassportDate"></span></td>
+                <td class="k">مصدره : <span class="filled-val" id="pdfPassportFrom"></span></td>
+                <td class="k" style="direction:ltr; text-align:left;">Passport No. / Issue Date / From</td>
+            </tr>
+            <tr>
+                <td class="k">رقم التأشيرة :</td>
+                <td class="v" id="pdfVisaNo"></td>
+                <td class="k">تاريخ الاصدار : <span class="filled-val" id="pdfVisaDate"></span></td>
+                <td class="k">مصدره : <span class="filled-val" id="pdfVisaFrom"></span></td>
+                <td class="k" style="direction:ltr; text-align:left;">Visa No. / Issue Date / From</td>
+            </tr>
+            <tr>
+                <td class="k">نوع العمل :</td>
+                <td class="v" id="pdfWorkType"></td>
+                <td class="k">مكان العمل :</td>
+                <td class="v" id="pdfPlaceOfWork"></td>
+                <td class="k" style="direction:ltr; text-align:left;">Work Type / Place Of Work</td>
+            </tr>
+            <tr>
+                <td class="k">اسم الكفيل :</td>
+                <td class="v" id="pdfEmployer"></td>
+                <td class="k">رقم بطاقة الأحوال :</td>
+                <td class="v" id="pdfIdNo"></td>
+                <td class="k" style="direction:ltr; text-align:left;">Employer / ID No.</td>
+            </tr>
+            <tr>
+                <td class="k">عنوان الكفيل :</td>
+                <td class="v" id="pdfAddress"></td>
+                <td class="k">رقم الهاتف :</td>
+                <td class="v" id="pdfPhone"></td>
+                <td class="k" style="direction:ltr; text-align:left;">Adress / Tel. No.</td>
+            </tr>
+            <tr>
+                <td class="k">رقم الكفيل :</td>
+                <td class="v" id="pdfSponsorId"></td>
+                <td class="k">نوع الإجراء :</td>
+                <td class="v" id="pdfRequestType"></td>
+                <td class="k" style="direction:ltr; text-align:left;">Sponsor ID / Request</td>
+            </tr>
+        </table>
+
+        <div class="med-exams-grid">
+            <div class="med-exam-col">
+                <table class="med-exam-table">
+                    <thead>
+                        <tr>
+                            <th colspan="2">نوع الكشف</th>
+                            <th style="width:28%;">النتيجة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td rowspan="2">البصر (Vision)</td><td>العين اليمنى (Rt.)</td><td></td></tr>
+                        <tr><td>العين اليسرى (Lt.)</td><td></td></tr>
+                        <tr><td colspan="2">السمع Hearing</td><td></td></tr>
+                        <tr><td colspan="2">ضغط الدم B.P</td><td></td></tr>
+                        <tr><td colspan="2">القلب والصدر Chest &amp; Heart</td><td></td></tr>
+                        <tr><td colspan="2">البطن Abdomen</td><td></td></tr>
+                        <tr><td colspan="2">أمراض جلدية / تناسلية Derm./Ven. Dis.</td><td></td></tr>
+                        <tr><td colspan="2">أمراض تنفسية Resp. Dis.</td><td></td></tr>
+                        <tr><td colspan="2">أمراض عصبية Neuro. Dis.</td><td></td></tr>
+                        <tr><td colspan="2">فتق جراحي Hernia</td><td></td></tr>
+                        <tr><td colspan="2">دوالي Varic. Veins</td><td></td></tr>
+                        <tr><td colspan="2">الأطراف Extremities</td><td></td></tr>
+                        <tr><td colspan="2">أشعة الصدر للدرن Chest Xray For TB</td><td></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="med-exam-col">
+                <table class="med-exam-table">
+                    <thead>
+                        <tr>
+                            <th colspan="2">نوع الفحص</th>
+                            <th style="width:28%;">النتيجة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td rowspan="2">Urine</td><td>سكر Glucose</td><td></td></tr>
+                        <tr><td>زلال Protein</td><td></td></tr>
+                        <tr><td rowspan="4">Stool</td><td>أ - مجهرياً Microscopic</td><td></td></tr>
+                        <tr><td>- طفيليات Parasites</td><td></td></tr>
+                        <tr><td>ب - زراعة Culture</td><td></td></tr>
+                        <tr><td>- سالمونيلا Salm. - شيجيلا Shigella</td><td></td></tr>
+                        <tr><td rowspan="6">Blood</td><td>- سكر (إذا وجد بالبول) Glucose</td><td></td></tr>
+                        <tr><td>- ملاريا / الفيلاريا Malaria / Filaria</td><td></td></tr>
+                        <tr><td>- الإيدز HIV 1&amp;2</td><td></td></tr>
+                        <tr><td>- التهاب الكبد الفيروسي (ب) HBsAG</td><td></td></tr>
+                        <tr><td>- التهاب الكبد الفيروسي (ج) Anti HCV</td><td></td></tr>
+                        <tr><td>- الزهري Syphilis (VDRL then TPHA)</td><td></td></tr>
+                        <tr><td colspan="2">فحص البول لهرمون الحمل Preg. Test</td><td></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="med-footer-box">
+            <div class="med-result-row">
+                <span>النتيجة :</span>
+                <span>◯ لائق طبياً لممارسة العمل المذكور أعلاه</span>
+                <span>◯ غير لائق طبياً لممارسة العمل المذكور أعلاه</span>
+            </div>
+            <div style="font-size:11px; font-weight:700; margin-top:6px;">أسباب عدم اللياقة الطبية : ..........................................................................................................</div>
+            <div class="med-sign-row">
+                <span>الطبيب المسئول : الاسم ..........................</span>
+                <span>التوقيع ..........................</span>
+                <div class="med-stamp-box">الختم<br>الرسمي</div>
+                <span>مصدق ( مدير المستشفى / المركز ) ..........................</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+document.getElementById("medReportForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const requestType = document.getElementById("requestType").value;
+    const fullName = document.getElementById("fullName").value;
+    const nationality = document.getElementById("nationality").value;
+    const age = document.getElementById("age").value;
+    const gender = document.getElementById("gender").value;
+    const phone = document.getElementById("phone").value;
+    const passportNo = document.getElementById("passportNo").value;
+    const passportDate = document.getElementById("passportDate").value;
+    const passportFrom = document.getElementById("passportFrom").value;
+    const visaNo = document.getElementById("visaNo").value;
+    const visaDate = document.getElementById("visaDate").value;
+    const visaFrom = document.getElementById("visaFrom").value;
+
+    const workType = document.getElementById("workType").value;
+    const placeOfWork = document.getElementById("placeOfWork").value;
+    const employer = document.getElementById("employer").value;
+    const idNo = document.getElementById("idNo").value;
+    const address = document.getElementById("address").value;
+    const sponsorId = document.getElementById("sponsorId").value;
+
+    document.getElementById("pdfExamDate").innerText = new Date().toLocaleDateString("en-GB");
+    document.getElementById("pdfName").innerText = fullName;
+    document.getElementById("pdfNationality").innerText = nationality;
+    document.getElementById("pdfAge").innerText = age;
+    document.getElementById("pdfGender").innerText = gender;
+    document.getElementById("pdfPassportNo").innerText = passportNo;
+    document.getElementById("pdfPassportDate").innerText = passportDate;
+    document.getElementById("pdfPassportFrom").innerText = passportFrom;
+    document.getElementById("pdfVisaNo").innerText = visaNo;
+    document.getElementById("pdfVisaDate").innerText = visaDate;
+    document.getElementById("pdfVisaFrom").innerText = visaFrom;
+    document.getElementById("pdfWorkType").innerText = workType;
+    document.getElementById("pdfPlaceOfWork").innerText = placeOfWork;
+    document.getElementById("pdfEmployer").innerText = employer;
+    document.getElementById("pdfIdNo").innerText = idNo;
+    document.getElementById("pdfAddress").innerText = address;
+    document.getElementById("pdfPhone").innerText = phone;
+    document.getElementById("pdfSponsorId").innerText = sponsorId;
+    document.getElementById("pdfRequestType").innerText = requestType;
+
+    if (uploadedPhotoBase64) {
+        document.getElementById("pdfPhoto").innerHTML = `<img src="${uploadedPhotoBase64}" alt="صورة">`;
+    }
+
+    await generateAndSendPDF({
+        clientName: fullName,
+        reportTitle: `تقرير طبي للشهادة الصحية (${requestType})`,
+        filePrefix: "تقرير_الشهادة_الصحية",
+        whatsappSummaryLines: [
+            `- الاسم: ${fullName}`,
+            `- نوع الطلب: ${requestType}`,
+            `- رقم الجواز: ${passportNo}`,
+
+            `- رقم الهوية/الإقامة: ${idNo}`,
+            `- رقم الكفيل: ${sponsorId}`,
+            `- رقم الجوال: ${phone}`
+        ]
+    });
+});
+</script>
+</body>
+</html>
